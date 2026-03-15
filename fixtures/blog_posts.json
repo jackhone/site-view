@@ -1,0 +1,59 @@
+[
+  {
+    "id": 1,
+    "title": "10 Tips for Packing Light on Your Next Adventure",
+    "slug": "10-tips-packing-light",
+    "excerpt": "Discover our expert advice on how to travel light without sacrificing comfort on your next outdoor adventure.",
+    "body": "<p>Travelling light is an art form. It takes practice, discipline, and the right gear to master. Here are our top 10 tips...</p><h2>1. Choose the Right Bag</h2><p>Start with a bag that forces you to be selective...</p>",
+    "author": {
+      "name": "Sarah Johnson",
+      "avatar": "https://i.pravatar.cc/150?u=sarah"
+    },
+    "published_at": "2026-01-15T10:00:00Z",
+    "featured_image": {
+      "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800",
+      "alt": "Minimalist travel backpack"
+    },
+    "tags": ["travel tips", "packing", "adventure"],
+    "read_time": "5 min read",
+    "url": "/blog/10-tips-packing-light"
+  },
+  {
+    "id": 2,
+    "title": "Why Finland Should Be Your Next Winter Destination",
+    "slug": "finland-winter-destination",
+    "excerpt": "From the magical Northern Lights to cosy cabin stays and world-class skiing, Finland has it all this winter season.",
+    "body": "<p>Finland in winter is something truly special. The country transforms into a winter wonderland...</p>",
+    "author": {
+      "name": "Marcus Virtanen",
+      "avatar": "https://i.pravatar.cc/150?u=marcus"
+    },
+    "published_at": "2026-01-22T09:00:00Z",
+    "featured_image": {
+      "url": "https://images.unsplash.com/photo-1551632811-561732d1e306?w=800",
+      "alt": "Finnish winter landscape"
+    },
+    "tags": ["finland", "winter", "destination guide"],
+    "read_time": "8 min read",
+    "url": "/blog/finland-winter-destination"
+  },
+  {
+    "id": 3,
+    "title": "The Complete Guide to Wildlife Photography in the Arctic",
+    "slug": "arctic-wildlife-photography-guide",
+    "excerpt": "Whether you're a seasoned photographer or a complete beginner, these tips will help you capture stunning Arctic wildlife.",
+    "body": "<p>The Arctic is home to some of the world's most magnificent wildlife...</p>",
+    "author": {
+      "name": "Sarah Johnson",
+      "avatar": "https://i.pravatar.cc/150?u=sarah"
+    },
+    "published_at": "2026-02-01T11:00:00Z",
+    "featured_image": {
+      "url": "https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=800",
+      "alt": "Arctic fox in snow"
+    },
+    "tags": ["photography", "wildlife", "arctic"],
+    "read_time": "12 min read",
+    "url": "/blog/arctic-wildlife-photography-guide"
+  }
+]

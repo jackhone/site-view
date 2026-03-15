@@ -1,0 +1,32 @@
+{
+  "id": "cart-abc123",
+  "items": [
+    {
+      "id": "item-1",
+      "product_title": "Arctic Northern Lights Adventure",
+      "variant_name": "Standard Package",
+      "quantity": 2,
+      "price": "£1,295",
+      "price_cents": 129500,
+      "total": "£2,590",
+      "total_cents": 259000,
+      "start_date": "2026-03-15",
+      "end_date": "2026-03-20",
+      "image": {
+        "url": "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=200",
+        "alt": "Northern Lights"
+      }
+    }
+  ],
+  "items_count": 1,
+  "total_quantity": 2,
+  "subtotal": "£2,590",
+  "subtotal_cents": 259000,
+  "total": "£2,590",
+  "total_cents": 259000,
+  "deposit_due": "£600",
+  "deposit_due_cents": 60000,
+  "currency": "GBP",
+  "empty": false,
+  "checkout_url": "/checkout"
+}

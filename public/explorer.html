@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Block Explorer — Theme Dev</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f17;
+      --surface: #1a1a2e;
+      --surface-2: #16213e;
+      --border: #2d2d4e;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --success: #10b981;
+      --error: #ef4444;
+      --sidebar-width: 320px;
+      --header-height: 56px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      height: var(--header-height);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 1.5rem;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header__logo {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+
+    .header__nav {
+      display: flex;
+      gap: 0.5rem;
+      margin-left: auto;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.375rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      transition: all 0.15s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .live-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      margin-left: auto;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.3);
+      animation: pulse 2s infinite;
+    }
+
+    .live-indicator.disconnected { background: var(--error); box-shadow: none; animation: none; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* Colors panel button */
+    .colors-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0.375rem;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .colors-btn:hover { color: var(--text); background: var(--surface-2); }
+    .colors-btn.active { color: var(--accent); }
+
+    /* Colors panel backdrop */
+    .colors-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0, 0, 0, 0.3);
+    }
+    .colors-backdrop.open { display: block; }
+
+    /* Colors panel */
+    .colors-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 280px;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 201;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.2s ease;
+    }
+    .colors-panel.open { transform: translateX(0); }
+
+    .colors-panel__header {
+      height: var(--header-height);
+      padding: 0 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .colors-panel__title { font-weight: 600; font-size: 0.9375rem; }
+
+    .colors-panel__body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.25rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .colors-panel__footer {
+      padding: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Color field rows */
+    .color-field { display: flex; flex-direction: column; gap: 0.375rem; }
+
+    .color-field__row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    input[type="color"].color-swatch-input {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: none;
+      cursor: pointer;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .color-hex-input {
+      flex: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 0.875rem;
+      padding: 0.4rem 0.75rem;
+      font-family: monospace;
+      transition: border-color 0.15s;
+    }
+    .color-hex-input:focus { outline: none; border-color: var(--accent); }
+
+    .reset-colors-btn {
+      width: 100%;
+      padding: 0.5rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .reset-colors-btn:hover { color: var(--text); border-color: var(--text-muted); }
+
+    /* Grid view */
+    .grid-view {
+      padding: 1.5rem;
+      display: none;
+    }
+
+    .grid-view.active { display: block; }
+
+    .grid-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .grid-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .block-count {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      padding: 0.125rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+
+    .category-section { margin-bottom: 2rem; }
+
+    .category-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .block-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .block-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .block-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+    }
+
+    .block-card__name {
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+
+    .block-card__meta {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .block-card__pill {
+      display: inline-block;
+      background: var(--surface-2);
+      border-radius: 4px;
+      padding: 0.125rem 0.375rem;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* Block detail view */
+    .detail-view {
+      display: none;
+      height: calc(100vh - var(--header-height));
+    }
+
+    .detail-view.active { display: flex; }
+
+    .detail-sidebar {
+      width: var(--sidebar-width);
+      min-width: var(--sidebar-width);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar-header {
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0.25rem;
+      border-radius: 4px;
+      transition: color 0.15s;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .back-btn:hover { color: var(--text); }
+
+    .sidebar-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+
+    .sidebar-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+    }
+
+    .variables-form { display: flex; flex-direction: column; gap: 1rem; }
+
+    .field-group { display: flex; flex-direction: column; gap: 0.375rem; }
+
+    .field-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .field-input {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 0.875rem;
+      padding: 0.5rem 0.75rem;
+      width: 100%;
+      transition: border-color 0.15s;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea.field-input { min-height: 80px; resize: vertical; font-family: inherit; }
+
+    .field-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .toggle-switch {
+      width: 36px;
+      height: 20px;
+      background: var(--border);
+      border-radius: 10px;
+      position: relative;
+      transition: background 0.15s;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch.on { background: var(--accent); }
+
+    .toggle-switch::after {
+      content: "";
+      width: 16px;
+      height: 16px;
+      background: white;
+      border-radius: 50%;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.15s;
+    }
+
+    .toggle-switch.on::after { transform: translateX(16px); }
+
+    .color-preview {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .color-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .no-vars {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    /* Sidebar tabs */
+    .sidebar-tabs {
+      display: none;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+      margin: -1rem -1rem 1rem -1rem;
+      padding: 0 1rem;
+      overflow-x: auto;
+    }
+
+    .sidebar-tabs.has-tabs { display: flex; }
+
+    .sidebar-tab {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      padding: 0.625rem 0.75rem;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+      margin-bottom: -1px;
+    }
+
+    .sidebar-tab:hover { color: var(--text); }
+
+    .sidebar-tab.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    .tab-panel { display: none; flex-direction: column; gap: 1rem; }
+    .tab-panel.active { display: flex; }
+
+    /* Accordions */
+    details.accordion {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    details.accordion > summary {
+      list-style: none;
+      padding: 0.625rem 0.75rem;
+      cursor: pointer;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+      background: var(--surface-2);
+    }
+
+    details.accordion > summary::-webkit-details-marker { display: none; }
+
+    details.accordion > summary::after {
+      content: "›";
+      font-size: 1rem;
+      transform: rotate(90deg);
+      transition: transform 0.15s;
+      display: inline-block;
+    }
+
+    details.accordion[open] > summary::after { transform: rotate(270deg); }
+    details.accordion > summary:hover { color: var(--text); }
+
+    .accordion-body {
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* accordion_toggle: summary contains the toggle control */
+    details.accordion--toggle > summary {
+      justify-content: flex-start;
+      gap: 0.5rem;
+    }
+
+    details.accordion--toggle > summary::after { margin-left: auto; }
+
+    /* Custom type sub-field groups */
+    .custom-type-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .custom-type-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.25rem;
+    }
+
+    .custom-type-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-left: 0.5rem;
+      border-left: 2px solid var(--border);
+    }
+
+    /* Preview pane */
+    .preview-pane {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .preview-toolbar {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--surface);
+    }
+
+    .preview-label {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .preview-refresh-btn {
+      background: var(--accent);
+      border: none;
+      color: white;
+      padding: 0.375rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8125rem;
+      cursor: pointer;
+      margin-left: auto;
+      transition: background 0.15s;
+    }
+
+    .preview-refresh-btn:hover { background: var(--accent-hover); }
+
+    .preview-frame {
+      flex: 1;
+      background: white;
+      border: none;
+      width: 100%;
+    }
+
+    /* Loading state */
+    .loading-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 15, 23, 0.8);
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+    }
+
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Error toast */
+    .error-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #7f1d1d;
+      border: 1px solid var(--error);
+      color: #fca5a5;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      max-width: 400px;
+      z-index: 999;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <span class="header__logo">⬡ theme-dev-env</span>
+    <button class="colors-btn" id="colors-btn" title="Customize theme colors">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="13.5" cy="6.5" r="2.5"/>
+        <circle cx="19" cy="13" r="2.5"/>
+        <circle cx="6.5" cy="13" r="2.5"/>
+        <path d="M12 2C6.48 2 2 6.48 2 12c0 3.87 2.21 7.22 5.44 8.9L12 22l4.56-1.1C19.79 19.22 22 15.87 22 12"/>
+      </svg>
+    </button>
+    <nav class="header__nav">
+      <a href="#" class="nav-link active" id="nav-explorer">Block Explorer</a>
+      <a href="/pages/product" class="nav-link" target="_blank">Product</a>
+      <a href="/pages/homepage" class="nav-link" target="_blank">Homepage</a>
+      <a href="/pages/blog_post" class="nav-link" target="_blank">Blog</a>
+      <a href="/pages/cart" class="nav-link" target="_blank">Cart</a>
+    </nav>
+    <div class="live-indicator" id="live-indicator" title="Live reload connected"></div>
+  </header>
+
+  <!-- Grid view: all blocks -->
+  <div class="grid-view active" id="grid-view">
+    <div class="grid-header">
+      <h1 class="grid-title">Block Explorer</h1>
+      <span class="block-count" id="block-count">loading…</span>
+    </div>
+    <div id="categories-container"></div>
+  </div>
+
+  <!-- Detail view: single block with variable controls -->
+  <div class="detail-view" id="detail-view">
+    <aside class="detail-sidebar">
+      <div class="sidebar-header">
+        <button class="back-btn" id="back-btn" title="Back to explorer">←</button>
+        <span class="sidebar-title" id="sidebar-title">Block Name</span>
+      </div>
+      <div class="sidebar-body">
+        <div id="sidebar-tabs" class="sidebar-tabs"></div>
+        <form class="variables-form" id="variables-form"></form>
+      </div>
+    </aside>
+    <div class="preview-pane">
+      <div class="preview-toolbar">
+        <span class="preview-label" id="preview-label">Preview</span>
+        <button class="preview-refresh-btn" id="refresh-btn">↺ Refresh</button>
+      </div>
+      <iframe class="preview-frame" id="preview-frame" title="Block preview"></iframe>
+    </div>
+  </div>
+
+  <div class="error-toast" id="error-toast"></div>
+
+  <div class="colors-backdrop" id="colors-backdrop"></div>
+  <div class="colors-panel" id="colors-panel">
+    <div class="colors-panel__header">
+      <span class="colors-panel__title">Theme Colors</span>
+      <button class="back-btn" id="colors-close" title="Close">×</button>
+    </div>
+    <div class="colors-panel__body">
+      <div class="color-field">
+        <label class="field-label" for="color-primary">Primary</label>
+        <div class="color-field__row">
+          <input type="color" class="color-swatch-input" id="color-primary">
+          <input type="text" class="color-hex-input" id="hex-primary" maxlength="7" placeholder="#2563eb">
+        </div>
+      </div>
+      <div class="color-field">
+        <label class="field-label" for="color-secondary">Secondary</label>
+        <div class="color-field__row">
+          <input type="color" class="color-swatch-input" id="color-secondary">
+          <input type="text" class="color-hex-input" id="hex-secondary" maxlength="7" placeholder="#7c3aed">
+        </div>
+      </div>
+      <div class="color-field">
+        <label class="field-label" for="color-bg">Background</label>
+        <div class="color-field__row">
+          <input type="color" class="color-swatch-input" id="color-bg">
+          <input type="text" class="color-hex-input" id="hex-bg" maxlength="7" placeholder="#ffffff">
+        </div>
+      </div>
+      <div class="color-field">
+        <label class="field-label" for="color-text">Text</label>
+        <div class="color-field__row">
+          <input type="color" class="color-swatch-input" id="color-text">
+          <input type="text" class="color-hex-input" id="hex-text" maxlength="7" placeholder="#111827">
+        </div>
+      </div>
+    </div>
+    <div class="colors-panel__footer">
+      <button class="reset-colors-btn" id="reset-colors-btn">Reset to defaults</button>
+    </div>
+  </div>
+
+  <script src="/explorer.js"></script>
+</body>
+</html>

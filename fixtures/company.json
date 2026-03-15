@@ -1,0 +1,15 @@
+{
+  "name": "Helsinki Adventures",
+  "subdomain": "helsinki",
+  "email": "hello@helsinkiadventures.com",
+  "phone": "+44 20 1234 5678",
+  "address": "1 Adventure Lane, London, UK",
+  "currencies": ["GBP", "USD", "EUR"],
+  "default_currency": "GBP",
+  "locale": "en",
+  "tax_included_in_price": true,
+  "logo": {
+    "url": "",
+    "alt": "Helsinki Adventures"
+  }
+}

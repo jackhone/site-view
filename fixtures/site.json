@@ -1,0 +1,19 @@
+{
+  "name": "Helsinki Adventures",
+  "subdomain": "helsinki",
+  "primary_color": "#2563eb",
+  "secondary_color": "#7c3aed",
+  "body_background_color": "#ffffff",
+  "body_color": "#111827",
+  "font_family_base": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+  "headings_font_family": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+  "fonts": [],
+  "currencies": ["GBP", "USD", "EUR"],
+  "default_currency": "GBP",
+  "locale": "en",
+  "social": {
+    "facebook": "https://facebook.com/example",
+    "instagram": "https://instagram.com/example",
+    "twitter": "https://twitter.com/example"
+  }
+}

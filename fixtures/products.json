@@ -1,0 +1,152 @@
+[
+  {
+    "id": 1,
+    "title": "Arctic Northern Lights Adventure",
+    "slug": "arctic-northern-lights",
+    "description": "<p>Experience the magic of the Northern Lights on this incredible multi-day adventure through the Arctic wilderness. Marvel at the breathtaking aurora borealis as it dances across the night sky.</p><p>Your journey includes guided snowmobile tours, reindeer farm visits, and cozy stays in traditional Finnish cabins with glass rooftops for the perfect view.</p>",
+    "short_description": "A magical multi-day adventure to witness the Northern Lights in Finland",
+    "price": "£1,295",
+    "price_cents": 129500,
+    "price_fractional": 129500,
+    "currency": "GBP",
+    "duration": "5 days",
+    "min_guests": 2,
+    "max_guests": 12,
+    "category": "Adventure",
+    "location": "Rovaniemi, Finland",
+    "featured_image": {
+      "url": "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1200",
+      "alt": "Northern Lights over Finnish forest"
+    },
+    "gallery": [
+      {
+        "url": "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800",
+        "alt": "Northern Lights"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1520769945061-0a448c463865?w=800",
+        "alt": "Snowmobile tour"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1609246972914-a527c3cb05ae?w=800",
+        "alt": "Arctic cabin"
+      }
+    ],
+    "variants": [
+      {
+        "id": 101,
+        "name": "Standard Package",
+        "price": "£1,295",
+        "price_cents": 129500,
+        "price_fractional": 129500,
+        "available": true,
+        "sold_out": false,
+        "capacity": 10,
+        "remaining": 7,
+        "start_date": "2026-03-15",
+        "end_date": "2026-03-20",
+        "guests": 1
+      },
+      {
+        "id": 102,
+        "name": "Premium Package",
+        "price": "£1,895",
+        "price_cents": 189500,
+        "price_fractional": 189500,
+        "available": true,
+        "sold_out": false,
+        "capacity": 6,
+        "remaining": 3,
+        "start_date": "2026-03-15",
+        "end_date": "2026-03-20",
+        "guests": 1
+      },
+      {
+        "id": 103,
+        "name": "Budget Package (Sold Out)",
+        "price": "£895",
+        "price_cents": 89500,
+        "price_fractional": 89500,
+        "available": false,
+        "sold_out": true,
+        "capacity": 8,
+        "remaining": 0,
+        "start_date": "2026-02-15",
+        "end_date": "2026-02-20",
+        "guests": 1
+      }
+    ],
+    "slots": [
+      {
+        "date": "2026-03-15",
+        "available": true,
+        "spaces_remaining": 7
+      },
+      {
+        "date": "2026-04-12",
+        "available": true,
+        "spaces_remaining": 10
+      },
+      {
+        "date": "2026-05-10",
+        "available": false,
+        "spaces_remaining": 0
+      }
+    ],
+    "reviews_count": 47,
+    "average_rating": 4.8,
+    "url": "/experiences/arctic-northern-lights",
+    "enquiry_only": false,
+    "deposit_required": true,
+    "deposit_amount": "£300",
+    "deposit_amount_cents": 30000
+  },
+  {
+    "id": 2,
+    "title": "Helsinki City Food Tour",
+    "slug": "helsinki-food-tour",
+    "description": "<p>Discover Helsinki's vibrant food scene on this guided walking tour through the city's most exciting neighbourhoods. Sample local delicacies, visit the famous Market Square, and meet the passionate producers behind Finland's culinary renaissance.</p>",
+    "short_description": "A 3-hour guided food tour through Helsinki's best neighbourhoods",
+    "price": "£75",
+    "price_cents": 7500,
+    "price_fractional": 7500,
+    "currency": "GBP",
+    "duration": "3 hours",
+    "min_guests": 1,
+    "max_guests": 15,
+    "category": "Food & Culture",
+    "location": "Helsinki, Finland",
+    "featured_image": {
+      "url": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200",
+      "alt": "Helsinki market food stalls"
+    },
+    "gallery": [
+      {
+        "url": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800",
+        "alt": "Food market"
+      }
+    ],
+    "variants": [
+      {
+        "id": 201,
+        "name": "Saturday Morning Tour",
+        "price": "£75",
+        "price_cents": 7500,
+        "price_fractional": 7500,
+        "available": true,
+        "sold_out": false,
+        "capacity": 15,
+        "remaining": 8,
+        "start_date": "2026-03-21",
+        "end_date": "2026-03-21",
+        "guests": 1
+      }
+    ],
+    "slots": [],
+    "reviews_count": 128,
+    "average_rating": 4.9,
+    "url": "/experiences/helsinki-food-tour",
+    "enquiry_only": false,
+    "deposit_required": false
+  }
+]
